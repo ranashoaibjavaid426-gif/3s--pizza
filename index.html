@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3S PIZZA &amp; BEEF PULAO - Khudian Khas</title>
+    <style>
+        :root {
+            --primary: #d62828;
+            --primary-dark: #9b1b1b;
+            --secondary: #1d3557;
+            --accent: #f77f00;
+            --bg: #f4f6f9;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --whatsapp: #25D366;
+            --radius: 16px;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 112px;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 120;
+            background: rgba(29, 53, 87, 0.9);
+            backdrop-filter: blur(12px);
+            color: white;
+            padding: 14px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.14);
+        }
+        .header-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .brand-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            opacity: 0.92;
+        }
+        .mono {
+            background: var(--accent);
+            color: #111827;
+            padding: 2px 7px;
+            border-radius: 999px;
+            font-weight: 900;
+        }
+        header h1 {
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+        header p {
+            font-size: 11.5px;
+            opacity: 0.88;
+        }
+        .header-pill {
+            background: rgba(255,255,255,0.16);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.22);
+            padding: 7px 11px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .container {
+            max-width: 680px;
+            margin: 14px auto 0;
+            padding: 0 14px;
+        }
+        .hero-showcase {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .hero-card {
+            position: relative;
+            border-radius: 18px;
+            overflow: hidden;
+            height: 142px;
+            background: #1d3557;
+            box-shadow: 0 8px 20px rgba(29, 53, 87, 0.16);
+        }
+        .hero-card img,
+        .hero-card svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            background: rgba(17, 24, 39, 0.78);
+            color: #fff;
+            font-size: 10px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            letter-spacing: 0.4px;
+        }
+        .hero-label {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 20px 10px 8px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.88), transparent);
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 800;
+        }
+        .search-box {
+            background: white;
+            border-radius: 14px;
+            padding: 10px 14px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text);
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .tabs::-webkit-scrollbar { display: none; }
+        .tab-btn {
+            background: white;
+            border: 1px solid #e5e7eb;
+            color: var(--text);
+            padding: 8px 15px;
+            border-radius: 22px;
+            font-size: 13px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 4px 10px rgba(214, 40, 40, 0.28);
+        }
+        .section-title {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--secondary);
+            margin: 18px 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-left: 5px solid var(--accent);
+            padding-left: 10px;
+        }
+        .section-count {
+            font-size: 12px;
+            background: #eef2f7;
+            color: var(--secondary);
+            padding: 2px 9px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 12px;
+            margin-bottom: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .item-thumb {
+            position: relative;
+            width: 78px;
+            height: 78px;
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #f3f4f6;
+        }
+        .item-thumb img,
+        .item-thumb svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .thumb-tag {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            background: rgba(29, 53, 87, 0.85);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 1px 5px;
+            border-radius: 6px;
+        }
+        .item-info { flex: 1; min-width: 0; }
+        .item-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 3px;
+        }
+        .item-info .desc {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+        .item-price {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--primary);
+            background: #fff1f2;
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 8px;
+        }
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f3f4f6;
+            padding: 5px 8px;
+            border-radius: 24px;
+            flex-shrink: 0;
+        }
+        .qty-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .qty-btn.minus {
+            background: #e5e7eb;
+            color: #374151;
+        }
+        .qty-count {
+            font-weight: 700;
+            min-width: 16px;
+            text-align: center;
+            font-size: 14px;
+        }
+        .order-form {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            margin-top: 22px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-group label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 5px;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+        }
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            padding: 12px 16px;
+            box-shadow: 0 -6px 18px rgba(0,0,0,0.12);
+            z-index: 120;
+        }
+        .bottom-inner {
+            max-width: 680px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .total-box {
+            font-size: 12px;
+            color: var(--muted);
+            font-weight: 600;
+        }
+        .total-box strong {
+            display: block;
+            font-size: 21px;
+            color: var(--primary);
+            font-weight: 900;
+        }
+        .whatsapp-btn {
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.35);
+        }
+        .admin-link {
+            text-align: center;
+            margin: 24px 0 12px;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .admin-link button {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .admin-link button.reset-btn { background: #6b7280; }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.72);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 12px;
+        }
+        .modal-content {
+            background: white;
+            padding: 20px 16px;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-content h3 { color: var(--secondary); margin-bottom: 12px; font-size: 18px; }
+        .add-item-box, .quick-rate-box {
+            background: #f8fafc;
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        .add-item-box h4, .quick-rate-box h4 {
+            font-size: 13px;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+        .add-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .add-grid input, .add-grid select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 13px;
+            background: white;
+        }
+        .full-col { grid-column: 1 / -1; }
+        .quick-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .quick-btn {
+            background: #eef2f7;
+            color: var(--secondary);
+            border: none;
+            padding: 6px 10px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 700;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        .admin-item-card {
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+        .admin-item-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 6px;
+            align-items: center;
+        }
+        .admin-item-row input {
+            padding: 7px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 13px;
+        }
+        .admin-name-input { flex: 1; }
+        .admin-price-input { width: 95px; }
+        .del-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .save-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 10px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .close-btn {
+            background: #e5e7eb;
+            color: #374151;
+            border: none;
+            width: 100%;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div>
+            <div class="brand-row">
+                <span class="mono">3S</span>
+                <span>Khudian Khas, Kasur</span>
+            </div>
+            <h1>3S PIZZA &amp; BEEF PULAO</h1>
+            <p>WhatsApp: 0321-5589426</p>
+        </div>
+        <button class="header-pill" onclick="openAdmin()">Owner Panel</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="hero-showcase">
+        <div class="hero-card">
+            <span class="hero-badge">3S SPECIAL</span>
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80" alt="3S Special Pizza" onerror="handleImageFallback(this, 'pizza')">
+            <div class="hero-label">Hot Cheese Pizzas</div>
+        </div>
+        <div class="hero-card">
+            <span class="hero-badge">3S YAKHNI</span>
+            <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80" alt="3S Beef Pulao" onerror="handleImageFallback(this, 'pulao')">
+            <div class="hero-label">Shahi Beef Pulao</div>
+        </div>
+    </div>
+
+    <div class="search-box">
+        <span>🔍</span>
+        <input type="text" id="search-input" placeholder="Pizza, Burger, Pulao, Fries ya Drink search karein..." oninput="renderMenu()">
+    </div>
+
+    <div class="tabs" id="category-tabs"></div>
+    <div id="menu-container"></div>
+
+    <div class="order-form">
+        <div class="section-title" style="margin-top: 0;"><span>Customer Delivery Details</span></div>
+        <div class="form-group">
+            <label for="cust-name">Naam (Full Name) *</label>
+            <input type="text" id="cust-name" placeholder="Apna naam likhein">
+        </div>
+        <div class="form-group">
+            <label for="cust-phone">Mobile Number</label>
+            <input type="tel" id="cust-phone" placeholder="03XX-XXXXXXX">
+        </div>
+        <div class="form-group">
+            <label for="cust-address">Delivery Address *</label>
+            <textarea id="cust-address" rows="2" placeholder="Gali, mohalla, nishan waghaira likhein"></textarea>
+        </div>
+        <div class="form-group">
+            <label for="cust-note">Extra Note (Optional)</label>
+            <input type="text" id="cust-note" placeholder="Extra spicy, raita, chilled drink...">
+        </div>
+    </div>
+
+    <div class="admin-link">
+        <button onclick="openAdmin()">Owner Panel (Live Rates &amp; Photos)</button>
+        <button class="reset-btn" onclick="resetDefaultMenu()">Default Menu Reset</button>
+    </div>
+</div>
+
+<div class="bottom-bar">
+    <div class="bottom-inner">
+        <div class="total-box">
+            <span id="total-items">0</span> items selected
+            <strong id="total-price">Rs. 0</strong>
+        </div>
+        <button class="whatsapp-btn" onclick="sendWhatsAppOrder()">WhatsApp Order</button>
+    </div>
+</div>
+
+<div class="modal" id="admin-modal">
+    <div class="modal-content">
+        <h3>Owner Panel: Live Rates &amp; Photos</h3>
+
+        <div class="quick-rate-box">
+            <h4>Quick Category Rate Adjuster</h4>
+            <div class="add-grid">
+                <select id="bulk-category">
+                    <option value="ALL">All Categories</option>
+                    <option value="Pizzas">Pizzas</option>
+                    <option value="Burgers & Fast Food">Burgers &amp; Fast Food</option>
+                    <option value="Beef Pulao">Beef Pulao</option>
+                    <option value="Drinks & Shakes">Drinks &amp; Shakes</option>
+                </select>
+                <input type="number" id="bulk-percent" placeholder="% change (e.g. 10 or -5)">
+            </div>
+            <div class="quick-row">
+                <button class="quick-btn" onclick="adjustRatesFixed(-50)">-Rs. 50</button>
+                <button class="quick-btn" onclick="adjustRatesFixed(50)">+Rs. 50</button>
+                <button class="quick-btn" onclick="adjustRatesFixed(100)">+Rs. 100</button>
+                <button class="quick-btn" onclick="adjustRatesPercent()">Apply %</button>
+            </div>
+        </div>
+
+        <div class="add-item-box">
+            <h4>+ Naya Item Add Karein</h4>
+            <div class="add-grid">
+                <input type="text" id="new-name" class="full-col" placeholder="Item ka naam">
+                <input type="number" id="new-price" placeholder="Rate (Rs.)">
+                <select id="new-cat">
+                    <option value="Pizzas">Pizzas</option>
+                    <option value="Burgers & Fast Food">Burgers &amp; Fast Food</option>
+                    <option value="Beef Pulao">Beef Pulao</option>
+                    <option value="Drinks & Shakes">Drinks &amp; Shakes</option>
+                </select>
+                <input type="text" id="new-desc" class="full-col" placeholder="Chhoti detail (Optional)">
+                <input type="text" id="new-img-url" class="full-col" placeholder="Photo URL (Optional)">
+                <input type="file" id="new-img-file" class="full-col" accept="image/*" onchange="handleNewItemFile(this)">
+            </div>
+            <button class="add-btn" onclick="addNewItem()">+ Menu Mein Add Karein</button>
+        </div>
+
+        <h4 style="font-size:13px; color:#374151; margin-bottom:8px;">Live Rate &amp; Photo Editor:</h4>
+        <div id="admin-items-list"></div>
+
+        <button class="save-btn" onclick="saveAdminChanges()">Sab Changes Save Karein</button>
+        <button class="close-btn" onclick="closeAdmin()">Band Karein</button>
+    </div>
+</div>
+
+<script>
+    const WHATSAPP_NUMBER = "923215589426";
+    const ADMIN_PIN = "1234";
+    const STORAGE_KEY = "3s_pizza_menu_v8";
+
+    const PHOTO_URLS = {
+        pizza: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+        burger: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+        fries: "https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80",
+        wings: "https://images.unsplash.com/photo-1608039755401-742074f0548d?auto=format&fit=crop&w=600&q=80",
+        beefPulao: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80",
+        drink: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80",
+        shake: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
+    };
+
+    const DEFAULT_MENU = [
+        { id: "p1", category: "Pizzas", name: "Chicken Tikka Pizza (Small)", desc: "Fresh crust, tikka chunks & cheese", price: 650, img: PHOTO_URLS.pizza, kind: "pizza" },
+        { id: "p2", category: "Pizzas", name: "Chicken Tikka Pizza (Medium)", desc: "Classic tikka flavor & mozzarella", price: 1100, img: PHOTO_URLS.pizza, kind: "pizza" },
+        { id: "p3", category: "Pizzas", name: "Chicken Tikka Pizza (Large)", desc: "Family size loaded pizza", price: 1550, img: PHOTO_URLS.pizza, kind: "pizza" },
+        { id: "p4", category: "Pizzas", name: "Chicken Fajita Pizza (Medium)", desc: "Fajita chicken, capsicum & olives", price: 1150, img: PHOTO_URLS.pizza, kind: "pizza" },
+        { id: "p5", category: "Pizzas", name: "Malai Boti Pizza (Large)", desc: "Creamy malai boti & cheese", price: 1650, img: PHOTO_URLS.pizza, kind: "pizza" },
+        { id: "p6", category: "Pizzas", name: "3S Crown Crust Pizza (Large)", desc: "Cheese-filled special crown crust", price: 1750, img: PHOTO_URLS.pizza, kind: "pizza" },
+
+        { id: "f1", category: "Burgers & Fast Food", name: "Zinger Burger", desc: "Crispy chicken fillet & mayo", price: 420, img: PHOTO_URLS.burger, kind: "burger" },
+        { id: "f2", category: "Burgers & Fast Food", name: "Zinger Cheese Burger", desc: "Crispy zinger with melted cheese", price: 490, img: PHOTO_URLS.burger, kind: "burger" },
+        { id: "f3", category: "Burgers & Fast Food", name: "Chicken Shawarma", desc: "Spicy chicken, salad & garlic sauce", price: 280, img: PHOTO_URLS.burger, kind: "burger" },
+        { id: "f4", category: "Burgers & Fast Food", name: "Platter Shawarma", desc: "Loaded shawarma platter with fries", price: 520, img: PHOTO_URLS.burger, kind: "burger" },
+        { id: "f5", category: "Burgers & Fast Food", name: "French Fries (Regular)", desc: "Crispy salted golden fries", price: 220, img: PHOTO_URLS.fries, kind: "fries" },
+        { id: "f6", category: "Burgers & Fast Food", name: "Loaded Mayo Fries", desc: "Fries with sauces & chicken bites", price: 450, img: PHOTO_URLS.fries, kind: "fries" },
+        { id: "f7", category: "Burgers & Fast Food", name: "Hot Wings (6 pcs)", desc: "Spicy fried chicken wings", price: 550, img: PHOTO_URLS.wings, kind: "wings" },
+
+        { id: "b1", category: "Beef Pulao", name: "Beef Pulao (Single Plate)", desc: "Yakhni beef pulao with raita & salad", price: 450, img: PHOTO_URLS.beefPulao, kind: "pulao" },
+        { id: "b2", category: "Beef Pulao", name: "Beef Pulao (Double Plate)", desc: "Extra beef boti & raita", price: 850, img: PHOTO_URLS.beefPulao, kind: "pulao" },
+        { id: "b3", category: "Beef Pulao", name: "Beef Pulao (Half Kg)", desc: "Serves 2-3 persons", price: 1150, img: PHOTO_URLS.beefPulao, kind: "pulao" },
+        { id: "b4", category: "Beef Pulao", name: "Beef Pulao (1 Kg)", desc: "Family pack with raita & salad", price: 2150, img: PHOTO_URLS.beefPulao, kind: "pulao" },
+
+        { id: "d1", category: "Drinks & Shakes", name: "Cold Drink (345ml Can/Bottle)", desc: "Chilled fizzy drink", price: 120, img: PHOTO_URLS.drink, kind: "drink" },
+        { id: "d2", category: "Drinks & Shakes", name: "Cold Drink (1.5 Liter)", desc: "Family bottle", price: 260, img: PHOTO_URLS.drink, kind: "drink" },
+        { id: "d3", category: "Drinks & Shakes", name: "Mint Margarita", desc: "Fresh pudina & lemon cooler", price: 220, img: PHOTO_URLS.drink, kind: "drink" },
+        { id: "d4", category: "Drinks & Shakes", name: "Cold Coffee / Milkshake", desc: "Thick chilled shake", price: 320, img: PHOTO_URLS.shake, kind: "shake" },
+        { id: "d5", category: "Drinks & Shakes", name: "Mineral Water (Large)", desc: "Chilled drinking water", price: 100, img: PHOTO_URLS.drink, kind: "drink" }
+    ];
+
+    function loadMenu() {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try { return JSON.parse(saved); } catch (e) {}
+        }
+        return DEFAULT_MENU.map(x => ({ ...x }));
+    }
+
+    let menu = loadMenu();
+    let cart = {};
+    let activeCategory = "All";
+    let pendingNewItemImage = "";
+
+    function fallbackSvg(kind) {
+        if (kind === "pulao") {
+            return `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#fef3c7"/><ellipse cx="60" cy="68" rx="40" ry="24" fill="#fffbeb" stroke="#d97706" stroke-width="3"/><circle cx="48" cy="62" r="7" fill="#7c2d12"/><circle cx="72" cy="66" r="7" fill="#7c2d12"/><circle cx="60" cy="54" r="6" fill="#92400e"/></svg>`;
+        }
+        return `<svg viewBox="0 0 120 120"><rect width="120" height="120" fill="#fee2e2"/><circle cx="60" cy="60" r="34" fill="#f59e0b" stroke="#b91c1c" stroke-width="4"/><circle cx="48" cy="52" r="5" fill="#991b1b"/><circle cx="72" cy="58" r="5" fill="#991b1b"/></svg>`;
+    }
+
+    function handleImageFallback(imgEl, kind) {
+        if (imgEl.dataset.fallbackApplied) return;
+        imgEl.dataset.fallbackApplied = "1";
+        imgEl.outerHTML = fallbackSvg(kind);
+    }
+
+    function persistMenu() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(menu));
+    }
+
+    function renderTabs() {
+        const tabs = document.getElementById("category-tabs");
+        const categories = ["All", ...new Set(menu.map(i => i.category))];
+        if (!categories.includes(activeCategory)) activeCategory = "All";
+        tabs.innerHTML = categories.map(cat =>
+            `<button class="tab-btn ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat.replace(/'/g, "\\'")}')">${cat}</button>`
+        ).join("");
+    }
+
+    function setCategory(cat) {
+        activeCategory = cat;
+        renderTabs();
+        renderMenu();
+    }
+
+    function renderMenu() {
+        const container = document.getElementById("menu-container");
+        const query = document.getElementById("search-input").value.trim().toLowerCase();
+        container.innerHTML = "";
+
+        const filtered = menu.filter(item => {
+            const matchCat = activeCategory === "All" || item.category === activeCategory;
+            const matchSearch = item.name.toLowerCase().includes(query) || (item.desc || "").toLowerCase().includes(query);
+            return matchCat && matchSearch;
+        });
+
+        const categories = [...new Set(filtered.map(item => item.category))];
+        if (categories.length === 0) {
+            container.innerHTML = `<p style="text-align:center; color:#6b7280; padding:25px 0;">Koi item nahi mila.</p>`;
+            updateTotals();
+            return;
+        }
+
+        categories.forEach(cat => {
+            const itemsInCat = filtered.filter(item => item.category === cat);
+            const title = document.createElement("div");
+            title.className = "section-title";
+            title.innerHTML = `<span>${cat}</span><span class="section-count">${itemsInCat.length} items</span>`;
+            container.appendChild(title);
+
+            itemsInCat.forEach(item => {
+                const qty = cart[item.id] || 0;
+                const card = document.createElement("div");
+                card.className = "menu-card";
+                const mediaHtml = item.img
+                    ? `<img src="${item.img}" alt="${item.name}" onerror="handleImageFallback(this, '${item.kind || 'pizza'}')">`
+                    : fallbackSvg(item.kind || 'pizza');
+
+                card.innerHTML = `
+                    <div class="item-thumb">
+                        <span class="thumb-tag">3S</span>
+                        ${mediaHtml}
+                    </div>
+                    <div class="item-info">
+                        <h3>${item.name}</h3>
+                        <div class="desc">${item.desc || ""}</div>
+                        <div class="item-price">Rs. ${item.price}</div>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn minus" onclick="changeQty('${item.id}', -1)">-</button>
+                        <span class="qty-count">${qty}</span>
+                        <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        });
+        updateTotals();
+    }
+
+    function changeQty(id, delta) {
+        const next = Math.max(0, (cart[id] || 0) + delta);
+        if (next === 0) delete cart[id];
+        else cart[id] = next;
+        renderMenu();
+    }
+
+    function updateTotals() {
+        let totalItems = 0, totalPrice = 0;
+        menu.forEach(item => {
+            const qty = cart[item.id] || 0;
+            totalItems += qty;
+            totalPrice += qty * item.price;
+        });
+        document.getElementById("total-items").textContent = totalItems;
+        document.getElementById("total-price").textContent = "Rs. " + totalPrice;
+    }
+
+    function sendWhatsAppOrder() {
+        const itemsOrdered = menu.filter(item => cart[item.id] > 0);
+        if (itemsOrdered.length === 0) return alert("Pehle menu se kam az kam 1 item select karein.");
+        const name = document.getElementById("cust-name").value.trim();
+        const phone = document.getElementById("cust-phone").value.trim();
+        const address = document.getElementById("cust-address").value.trim();
+        const note = document.getElementById("cust-note").value.trim();
+        if (!name || !address) return alert("Apna naam aur delivery address zaroor likhein.");
+
+        let total = 0;
+        let msg = `*New Order - 3S PIZZA & BEEF PULAO*\n\n`;
+        itemsOrdered.forEach(item => {
+            const qty = cart[item.id];
+            const sub = qty * item.price;
+            total += sub;
+            msg += `• ${item.name} x ${qty} = Rs. ${sub}\n`;
+        });
+        msg += `\n*Total: Rs. ${total}*\n\n*Name:* ${name}`;
+        if (phone) msg += `\n*Phone:* ${phone}`;
+        msg += `\n*Address:* ${address}`;
+        if (note) msg += `\n*Note:* ${note}`;
+
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function openAdmin() {
+        const pin = prompt("Owner PIN enter karein:");
+        if (pin !== ADMIN_PIN) {
+            if (pin !== null) alert("Galat PIN!");
+            return;
+        }
+        renderAdminList();
+        document.getElementById("admin-modal").style.display = "flex";
+    }
+
+    function renderAdminList() {
+        const list = document.getElementById("admin-items-list");
+        list.innerHTML = "";
+        menu.forEach((item, index) => {
+            const card = document.createElement("div");
+            card.className = "admin-item-card";
+            card.innerHTML = `
+                <div class="admin-item-row">
+                    <input type="text" class="admin-name-input" value="${item.name}" oninput="liveEditItem(${index}, 'name', this.value)">
+                    <input type="number" class="admin-price-input" value="${item.price}" oninput="liveEditItem(${index}, 'price', this.value)">
+                </div>
+                <div class="admin-item-row">
+                    <input type="text" style="flex:1;" value="${item.img || ''}" placeholder="Photo URL" oninput="liveEditItem(${index}, 'img', this.value)">
+                    <input type="file" accept="image/*" style="width:110px;" onchange="handleRowFile(${index}, this)">
+                    <button class="del-btn" onclick="deleteItem(${index})">Delete</button>
+                </div>
+            `;
+            list.appendChild(card);
+        });
+    }
+
+    function liveEditItem(index, field, val) {
+        if (!menu[index]) return;
+        if (field === "price") {
+            const num = parseInt(val, 10);
+            if (!isNaN(num) && num > 0) menu[index].price = num;
+        } else {
+            menu[index][field] = val;
+        }
+        persistMenu();
+        renderMenu();
+    }
+
+    function compressImageFile(file, callback) {
+        const reader = new FileReader();
+        reader.onload = e => {
+            const img = new Image();
+            img.onload = () => {
+                const canvas = document.createElement("canvas");
+                const max = 480;
+                const scale = Math.min(1, max / Math.max(img.width, img.height));
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL("image/jpeg", 0.72));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function handleNewItemFile(input) {
+        if (!input.files || !input.files[0]) return;
+        compressImageFile(input.files[0], dataUrl => {
+            pendingNewItemImage = dataUrl;
+            document.getElementById("new-img-url").value = dataUrl;
+        });
+    }
+
+    function handleRowFile(index, input) {
+        if (!input.files || !input.files[0]) return;
+        compressImageFile(input.files[0], dataUrl => {
+            menu[index].img = dataUrl;
+            persistMenu();
+            renderAdminList();
+            renderMenu();
+        });
+    }
+
+    function adjustRatesFixed(delta) {
+        const cat = document.getElementById("bulk-category").value;
+        menu.forEach(item => {
+            if (cat === "ALL" || item.category === cat) {
+                item.price = Math.max(50, item.price + delta);
+            }
+        });
+        persistMenu();
+        renderAdminList();
+        renderMenu();
+    }
+
+    function adjustRatesPercent() {
+        const cat = document.getElementById("bulk-category").value;
+        const pct = parseFloat(document.getElementById("bulk-percent").value);
+        if (isNaN(pct)) return alert("Percentage likhein (e.g. 10 ya -5).");
+        menu.forEach(item => {
+            if (cat === "ALL" || item.category === cat) {
+                item.price = Math.max(50, Math.round(item.price * (1 + pct / 100)));
+            }
+        });
+        persistMenu();
+        renderAdminList();
+        renderMenu();
+    }
+
+    function addNewItem() {
+        const name = document.getElementById("new-name").value.trim();
+        const price = parseInt(document.getElementById("new-price").value, 10);
+        const category = document.getElementById("new-cat").value;
+        const desc = document.getElementById("new-desc").value.trim();
+        const imgUrl = document.getElementById("new-img-url").value.trim() || pendingNewItemImage || PHOTO_URLS.pizza;
+        if (!name || isNaN(price) || price <= 0) return alert("Naam aur rate likhein.");
+
+        menu.push({
+            id: "i" + Date.now(),
+            name,
+            price,
+            category,
+            desc,
+            img: imgUrl,
+            kind: category === "Beef Pulao" ? "pulao" : "pizza"
+        });
+        pendingNewItemImage = "";
+        document.getElementById("new-name").value = "";
+        document.getElementById("new-price").value = "";
+        document.getElementById("new-desc").value = "";
+        document.getElementById("new-img-url").value = "";
+        document.getElementById("new-img-file").value = "";
+
+        persistMenu();
+        renderAdminList();
+        renderTabs();
+        renderMenu();
+    }
+
+    function deleteItem(index) {
+        if (!confirm("Item delete karna hai?")) return;
+        const removed = menu.splice(index, 1)[0];
+        if (removed && cart[removed.id]) delete cart[removed.id];
+        persistMenu();
+        renderAdminList();
+        renderTabs();
+        renderMenu();
+    }
+
+    function saveAdminChanges() {
+        persistMenu();
+        renderTabs();
+        renderMenu();
+        closeAdmin();
+        alert("Sab changes save ho gaye!");
+    }
+
+    function resetDefaultMenu() {
+        if (!confirm("Default menu wapas lana hai?")) return;
+        localStorage.removeItem(STORAGE_KEY);
+        menu = DEFAULT_MENU.map(x => ({ ...x }));
+        cart = {};
+        activeCategory = "All";
+        renderTabs();
+        renderMenu();
+    }
+
+    function closeAdmin() {
+        document.getElementById("admin-modal").style.display = "none";
+    }
+
+    renderTabs();
+    renderMenu();
+</script>
+</body>
+</html>
